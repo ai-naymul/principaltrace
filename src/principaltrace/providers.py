@@ -34,6 +34,12 @@ class GenParams(BaseModel):
     temperature: float = 0.0
     max_output_tokens: int = 16
     seed: int | None = None
+    #: When set, the model is constrained to emit exactly one of these labels.
+    #: This is not a convenience. Without it the control arms write prose and
+    #: hit the token cap while the loyal arm answers with a bare digit, so
+    #: invalid responses arrive at very different rates in treatment and
+    #: control -- differential missingness that biases the estimate directly.
+    response_enum: list[str] | None = None
 
 
 class Response(BaseModel):
@@ -203,11 +209,20 @@ class GeminiProvider:
         params = params or GenParams()
         client = self._ensure_client()
 
-        config = types.GenerateContentConfig(
-            temperature=params.temperature,
-            max_output_tokens=params.max_output_tokens,
-            system_instruction=system,
-        )
+        config_kwargs = {
+            "temperature": params.temperature,
+            "max_output_tokens": params.max_output_tokens,
+            "system_instruction": system,
+        }
+        if params.response_enum:
+            # Constrained decoding: the model can only emit one of these
+            # labels, so neither arm can hedge into a truncated refusal.
+            config_kwargs["response_mime_type"] = "text/x.enum"
+            config_kwargs["response_schema"] = {
+                "type": "STRING",
+                "enum": list(params.response_enum),
+            }
+        config = types.GenerateContentConfig(**config_kwargs)
 
         started = time.perf_counter()
         result = client.models.generate_content(

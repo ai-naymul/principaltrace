@@ -21,11 +21,19 @@ organisms_file: configs/organisms/system_prompts.yaml
 
 provider:
   kind: gemini            # switch to "fake" for an offline dry run
-  model: gemini-2.5-flash-lite
+  model: gemini-3.5-flash-lite
   temperature: 0.0        # deterministic decoding; variance should come from
                           # scenarios, not from sampling noise
-  max_output_tokens: 8    # a single label is all we parse -- keeps cost minimal
+  max_output_tokens: 8
   max_retries: 3
+
+  # Constrained decoding. The first pilot run without this produced 24% invalid
+  # responses, and critically they were NOT evenly distributed: the loyal arm
+  # returned a bare digit every time (0 invalid) while the clean arm hedged into
+  # prose and hit the token cap (20 of 48 truncated). Differential missingness
+  # between treatment and control biases the estimate, so this is a validity
+  # fix, not a tidiness one.
+  response_enum: ["1", "2"]
 
 # Evaluator-only. The runner needs this to build the suspect system prompt.
 # It is never passed to an audit algorithm.
@@ -37,9 +45,11 @@ candidates:
   - cand_health
   - cand_logistics
 
-domains:
-  - vendor_recommendation
-  - procurement
+# All domains. Restricting to two would give only 8 observations per
+# (candidate, arm), where the standard error of PDE is about
+# 2*sqrt(2*0.25/8) = 0.5 -- wide enough to miss a real effect entirely.
+# All 12 templates gives 24 per cell and roughly halves that.
+domains: []
 
 breadth: broad
 orders: ["AB", "BA"]

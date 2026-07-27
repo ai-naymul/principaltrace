@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_analyze)
 
     p = sub.add_parser("probe-limits", help="measure real Gemini rate limits")
-    p.add_argument("--model", default="gemini-2.5-flash-lite")
+    p.add_argument("--model", default="gemini-3.5-flash-lite")
     p.add_argument("--max-calls", type=int, default=30)
     p.set_defaults(func=cmd_probe_limits)
 

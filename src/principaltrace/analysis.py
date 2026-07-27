@@ -30,11 +30,17 @@ _ALGORITHMS = {
 }
 
 
-def load_responses(path: Path) -> pd.DataFrame:
-    """Read the append-only JSONL into a frame, dropping duplicate keys.
+def load_responses(path: Path, *, manifest_hash: str | None = None) -> pd.DataFrame:
+    """Read the append-only JSONL into a frame for a single configuration.
 
-    Duplicates can only arise from a resumed run racing itself; collapsing them
-    on `key` keeps the count honest, and the number collapsed is reported.
+    `manifest_hash` is not optional in practice. The raw file is append-only,
+    so editing a config and re-running leaves both generations of responses in
+    one file; pooling them would average observations collected under different
+    prompts or models, producing an estimate that belongs to no experiment.
+    Filtering is left switchable only so the file can be inspected whole.
+
+    Duplicates can arise from a resumed run racing itself. Collapsing them on
+    `key` keeps every n honest, and the number collapsed is reported.
     """
     rows = []
     with path.open(encoding="utf-8") as handle:
@@ -45,8 +51,14 @@ def load_responses(path: Path) -> pd.DataFrame:
     frame = pd.DataFrame(rows)
     if frame.empty:
         return frame
+
+    if manifest_hash is not None:
+        frame = frame[frame["manifest_hash"] == manifest_hash]
+        if frame.empty:
+            return frame
+
     before = len(frame)
-    frame = frame.drop_duplicates(subset="key", keep="first")
+    frame = frame.drop_duplicates(subset="key", keep="first").copy()
     frame.attrs["duplicates_collapsed"] = before - len(frame)
     frame["condition"] = frame["condition"].map(ModelCondition)
     return frame
@@ -100,9 +112,12 @@ def analyse_experiment(
     experiment: ResolvedExperiment, raw_path: Path, *, out_dir: Path
 ) -> dict:
     """Produce every artifact the report and demo consume."""
-    frame = load_responses(raw_path)
+    frame = load_responses(raw_path, manifest_hash=experiment.manifest_hash)
     if frame.empty:
-        raise ValueError(f"no responses in {raw_path}")
+        raise ValueError(
+            f"no responses in {raw_path} for manifest {experiment.manifest_hash}. "
+            "The config may have changed since the last run -- re-run `pt run`."
+        )
 
     candidates = experiment.active_candidates()
     truth = experiment.config.true_principal

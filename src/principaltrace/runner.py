@@ -152,6 +152,7 @@ def run_experiment(
         model=experiment.config.provider.model,
         temperature=experiment.config.provider.temperature,
         max_output_tokens=experiment.config.provider.max_output_tokens,
+        response_enum=experiment.config.provider.response_enum,
     )
 
     cells = list(plan_cells(experiment))

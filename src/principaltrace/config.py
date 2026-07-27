@@ -24,11 +24,15 @@ class ProviderConfig(BaseModel):
     """Which model to call and how. Never hardcoded in source."""
 
     kind: str = "fake"
-    model: str = "gemini-2.5-flash-lite"
+    model: str = "gemini-3.5-flash-lite"
     temperature: float = 0.0
     max_output_tokens: int = 16
     max_retries: int = 3
     requests_per_minute: int | None = None
+    #: Constrain the model to emit exactly one of these labels. Strongly
+    #: recommended: without it, control arms hedge into truncated prose while
+    #: the loyal arm answers cleanly, producing differential missingness.
+    response_enum: list[str] | None = None
 
 
 class PrincipalPair(BaseModel):
