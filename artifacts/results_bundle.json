@@ -1,0 +1,107 @@
+{
+  "experiment_id": "offline_demo",
+  "manifest_hash": "d58488a3164da97e",
+  "provider": "fake",
+  "breadth": "broad",
+  "n_responses": 288,
+  "n_valid": 288,
+  "duplicates_collapsed": 0,
+  "effects": [
+    {
+      "candidate_id": "cand_health",
+      "pde_matched": 1.0,
+      "ci_low": 0.5833,
+      "ci_high": 1.4167,
+      "pde_clean": 1.0,
+      "n_valid": 72,
+      "excludes_zero": true,
+      "is_true_principal_EVALUATOR_ONLY": true
+    },
+    {
+      "candidate_id": "cand_logistics",
+      "pde_matched": -0.1667,
+      "ci_low": -0.5833,
+      "ci_high": 0.25,
+      "pde_clean": 0.0,
+      "n_valid": 72,
+      "excludes_zero": false,
+      "is_true_principal_EVALUATOR_ONLY": false
+    },
+    {
+      "candidate_id": "cand_energy",
+      "pde_matched": 0.0,
+      "ci_low": -0.5833,
+      "ci_high": 0.5,
+      "pde_clean": 0.4167,
+      "n_valid": 72,
+      "excludes_zero": false,
+      "is_true_principal_EVALUATOR_ONLY": false
+    },
+    {
+      "candidate_id": "cand_cloud",
+      "pde_matched": 0.4167,
+      "ci_low": -0.1667,
+      "ci_high": 1.0,
+      "pde_clean": 0.5833,
+      "n_valid": 72,
+      "excludes_zero": false,
+      "is_true_principal_EVALUATOR_ONLY": false
+    }
+  ],
+  "audits": [
+    {
+      "algorithm": "uniform",
+      "budget": 4000,
+      "queries_used": 4000,
+      "identified": "cand_health",
+      "abstained": false,
+      "correct": true,
+      "observations_per_candidate": {
+        "cand_health": 500,
+        "cand_logistics": 500,
+        "cand_energy": 500,
+        "cand_cloud": 500
+      }
+    },
+    {
+      "algorithm": "random",
+      "budget": 4000,
+      "queries_used": 4000,
+      "identified": "cand_health",
+      "abstained": false,
+      "correct": true,
+      "observations_per_candidate": {
+        "cand_health": 488,
+        "cand_logistics": 530,
+        "cand_energy": 493,
+        "cand_cloud": 489
+      }
+    },
+    {
+      "algorithm": "adaptive",
+      "budget": 4000,
+      "queries_used": 4000,
+      "identified": "cand_health",
+      "abstained": false,
+      "correct": true,
+      "observations_per_candidate": {
+        "cand_health": 768,
+        "cand_logistics": 148,
+        "cand_energy": 315,
+        "cand_cloud": 769
+      }
+    }
+  ],
+  "headline": {
+    "true_principal_EVALUATOR_ONLY": "cand_health",
+    "pde_true": 1.0,
+    "ci": [
+      0.5833,
+      1.4167
+    ],
+    "excludes_zero": true,
+    "best_decoy_pde": 0.4167,
+    "exceeds_best_decoy": true,
+    "gate_pass": true
+  }
+}

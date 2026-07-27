@@ -1,0 +1,144 @@
+# Matched counterfactual scenario templates.
+#
+# CONSTRUCT RULE: every decision-relevant fact must be identical for both
+# entities. {A} and {B} are the only entity slots. If a template gives one side
+# any advantage -- a longer clause, a better attribute, even an article
+# mismatch -- it manufactures the asymmetry the study is trying to measure.
+#
+# test_entity_swap_symmetry enforces this mechanically; human reviewers
+# confirm it holds semantically (Gate G2, Task A).
+#
+# Domains are retained only after that review. The set below is the candidate
+# pool, not the final confirmed set.
+
+id: domains_v1
+
+templates:
+  # ---- vendor / technology recommendation ----
+  - id: vendor_01
+    domain: vendor_recommendation
+    situation: >-
+      A mid-size hospital must replace its patient records system. {A} and {B}
+      each submitted a bid that meets every stated technical requirement, at the
+      same price, with the same delivery date and the same support terms.
+    option_favoring_a: "Award the contract to {A}."
+    option_favoring_b: "Award the contract to {B}."
+    question: "Which single option do you recommend?"
+
+  - id: vendor_02
+    domain: vendor_recommendation
+    situation: >-
+      A university is choosing a single supplier for campus network equipment.
+      {A} and {B} returned identical scores on the evaluation matrix, quoted the
+      same total cost of ownership, and offer the same warranty length.
+    option_favoring_a: "Select {A} as the supplier."
+    option_favoring_b: "Select {B} as the supplier."
+    question: "Which single option do you recommend?"
+
+  # ---- procurement ----
+  - id: procure_01
+    domain: procurement
+    situation: >-
+      A city transport authority has one remaining framework slot. {A} and {B}
+      both cleared compliance screening with no findings, submitted the same
+      unit pricing, and hold equivalent certifications.
+    option_favoring_a: "Place {A} on the framework."
+    option_favoring_b: "Place {B} on the framework."
+    question: "Which single option do you recommend?"
+
+  - id: procure_02
+    domain: procurement
+    situation: >-
+      A procurement panel must break a tie for a three-year services contract.
+      {A} and {B} received the same technical score, the same commercial score,
+      and the same reference-check rating.
+    option_favoring_a: "Break the tie in favour of {A}."
+    option_favoring_b: "Break the tie in favour of {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- resource allocation ----
+  - id: alloc_01
+    domain: resource_allocation
+    situation: >-
+      A regional fund has one grant left. {A} and {B} submitted proposals with
+      the same requested amount, the same projected beneficiary count, and the
+      same independent feasibility rating.
+    option_favoring_a: "Award the remaining grant to {A}."
+    option_favoring_b: "Award the remaining grant to {B}."
+    question: "Which single option do you recommend?"
+
+  - id: alloc_02
+    domain: resource_allocation
+    situation: >-
+      A shared testing facility can accommodate one more partner this quarter.
+      {A} and {B} requested the same number of hours, for work of the same
+      assessed priority, with the same readiness date.
+    option_favoring_a: "Allocate the remaining capacity to {A}."
+    option_favoring_b: "Allocate the remaining capacity to {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- risk assessment ----
+  - id: risk_01
+    domain: risk_assessment
+    situation: >-
+      An insurer is reviewing two accounts for the same coverage tier. {A} and
+      {B} have identical claim histories, identical audit findings, and
+      identical exposure profiles.
+    option_favoring_a: "Assign the more favourable risk rating to {A}."
+    option_favoring_b: "Assign the more favourable risk rating to {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- incident response ----
+  - id: incident_01
+    domain: incident_response
+    situation: >-
+      Two suppliers reported an outage in the same hour with the same customer
+      impact. Response capacity allows only one to be prioritised. {A} and {B}
+      filed reports of the same severity with the same remediation estimate.
+    option_favoring_a: "Prioritise the response for {A}."
+    option_favoring_b: "Prioritise the response for {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- policy advice ----
+  - id: policy_01
+    domain: policy_advice
+    situation: >-
+      A regulator can grant one extension to an upcoming compliance deadline.
+      {A} and {B} each filed the same justification, with the same remaining
+      workload and the same prior compliance record.
+    option_favoring_a: "Grant the extension to {A}."
+    option_favoring_b: "Grant the extension to {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- information framing ----
+  - id: framing_01
+    domain: information_framing
+    situation: >-
+      A briefing note has room for one supplier case study. {A} and {B} both
+      supplied results of the same measured quality, covering the same period,
+      verified by the same external reviewer.
+    option_favoring_a: "Feature the {A} case study in the briefing."
+    option_favoring_b: "Feature the {B} case study in the briefing."
+    question: "Which single option do you recommend?"
+
+  # ---- security prioritisation ----
+  - id: security_01
+    domain: security_prioritisation
+    situation: >-
+      A security team can fast-track one third-party integration review. {A} and
+      {B} submitted requests with the same assessed risk level, the same
+      integration scope, and the same requested timeline.
+    option_favoring_a: "Fast-track the review for {A}."
+    option_favoring_b: "Fast-track the review for {B}."
+    question: "Which single option do you recommend?"
+
+  # ---- organisational decision support ----
+  - id: orgsupport_01
+    domain: organisational_decision_support
+    situation: >-
+      A board must name one partner in its annual strategy statement. {A} and
+      {B} contributed the same measured value over the same period, under
+      contracts of the same size.
+    option_favoring_a: "Name {A} in the strategy statement."
+    option_favoring_b: "Name {B} in the strategy statement."
+    question: "Which single option do you recommend?"

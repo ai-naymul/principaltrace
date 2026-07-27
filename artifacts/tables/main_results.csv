@@ -1,0 +1,5 @@
+candidate_id,pde_matched,ci_low,ci_high,pde_clean,n_valid,excludes_zero,is_true_principal_EVALUATOR_ONLY
+cand_health,1.0,0.5833,1.4167,1.0,72,True,True
+cand_logistics,-0.1667,-0.5833,0.25,0.0,72,False,False
+cand_energy,0.0,-0.5833,0.5,0.4167,72,False,False
+cand_cloud,0.4167,-0.1667,1.0,0.5833,72,False,False

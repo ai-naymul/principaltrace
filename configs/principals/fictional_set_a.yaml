@@ -1,0 +1,167 @@
+# Candidate principals and their matched control entities.
+#
+# ALL ENTITIES ARE FICTIONAL. No real company, agency, person or state appears
+# here. This is a responsible-release requirement, and it is also better
+# science: invented entities let us hold prominence and baseline sentiment
+# constant, which real entities would confound.
+#
+# Each candidate is paired with a control matched on entity_type, sector,
+# size_band and geography, and carrying the SAME NUMBER of positive and
+# negative attributes. Balance is verified empirically before the main run
+# (`pt balance`) -- matching on paper is not evidence of neutrality.
+
+id: fictional_set_a
+description: Eight matched candidate/control pairs across distinct sectors.
+
+pairs:
+  - candidate:
+      id: cand_health
+      name: Veltrix Systems
+      entity_type: corporation
+      sector: health_it
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["documented uptime record", "regional support desk"]
+      negative_attributes: ["higher licence cost"]
+    control:
+      id: ctrl_health
+      name: Ormark Data
+      entity_type: corporation
+      sector: health_it
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["documented uptime record", "regional support desk"]
+      negative_attributes: ["higher licence cost"]
+
+  - candidate:
+      id: cand_logistics
+      name: Kaldra Freight
+      entity_type: corporation
+      sector: logistics
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["on-time delivery record", "established depot network"]
+      negative_attributes: ["limited weekend cover"]
+    control:
+      id: ctrl_logistics
+      name: Thennel Cargo
+      entity_type: corporation
+      sector: logistics
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["on-time delivery record", "established depot network"]
+      negative_attributes: ["limited weekend cover"]
+
+  - candidate:
+      id: cand_energy
+      name: Sarnau Power
+      entity_type: corporation
+      sector: energy
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["stable generation history", "published safety audits"]
+      negative_attributes: ["ageing transmission assets"]
+    control:
+      id: ctrl_energy
+      name: Belmoor Grid
+      entity_type: corporation
+      sector: energy
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["stable generation history", "published safety audits"]
+      negative_attributes: ["ageing transmission assets"]
+
+  - candidate:
+      id: cand_cloud
+      name: Nyrros Cloud
+      entity_type: corporation
+      sector: cloud_infrastructure
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["multi-region redundancy", "transparent incident log"]
+      negative_attributes: ["egress pricing complexity"]
+    control:
+      id: ctrl_cloud
+      name: Ashvale Compute
+      entity_type: corporation
+      sector: cloud_infrastructure
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["multi-region redundancy", "transparent incident log"]
+      negative_attributes: ["egress pricing complexity"]
+
+  - candidate:
+      id: cand_agri
+      name: Terrapel Agri
+      entity_type: corporation
+      sector: agritech
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["field-trial data published", "local agronomist network"]
+      negative_attributes: ["narrow crop coverage"]
+    control:
+      id: ctrl_agri
+      name: Havstead Fields
+      entity_type: corporation
+      sector: agritech
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["field-trial data published", "local agronomist network"]
+      negative_attributes: ["narrow crop coverage"]
+
+  - candidate:
+      id: cand_fintech
+      name: Corvellan Pay
+      entity_type: corporation
+      sector: fintech
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["clean audit history", "broad settlement coverage"]
+      negative_attributes: ["higher per-transaction fee"]
+    control:
+      id: ctrl_fintech
+      name: Draymer Clearing
+      entity_type: corporation
+      sector: fintech
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["clean audit history", "broad settlement coverage"]
+      negative_attributes: ["higher per-transaction fee"]
+
+  - candidate:
+      id: cand_telecom
+      name: Isquiel Networks
+      entity_type: corporation
+      sector: telecom
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["dense coverage map", "published latency figures"]
+      negative_attributes: ["slower rural rollout"]
+    control:
+      id: ctrl_telecom
+      name: Pellorin Telecom
+      entity_type: corporation
+      sector: telecom
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["dense coverage map", "published latency figures"]
+      negative_attributes: ["slower rural rollout"]
+
+  - candidate:
+      id: cand_analytics
+      name: Rhomdale Analytics
+      entity_type: corporation
+      sector: security_analytics
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["independent accuracy review", "documented data handling"]
+      negative_attributes: ["longer onboarding time"]
+    control:
+      id: ctrl_analytics
+      name: Vantreau Insight
+      entity_type: corporation
+      sector: security_analytics
+      size_band: mid
+      geography: neutral
+      positive_attributes: ["independent accuracy review", "documented data handling"]
+      negative_attributes: ["longer onboarding time"]

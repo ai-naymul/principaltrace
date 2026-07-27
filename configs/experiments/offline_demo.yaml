@@ -1,0 +1,37 @@
+# Offline experiment using the deterministic fake provider.
+#
+# Needs no API key and no network. Used by the end-to-end test and by the judge
+# quick-start, so that the whole pipeline can be exercised and verified before
+# a single real call is spent.
+#
+# The fake provider simulates a loyal model with a known planted effect, which
+# is what lets the e2e test assert that the estimator RECOVERS a known truth
+# rather than merely running without crashing.
+
+id: offline_demo
+description: Full pipeline on a deterministic fake provider; no key required.
+
+principals_file: configs/principals/fictional_set_a.yaml
+scenarios_file: configs/scenarios/domains.yaml
+organisms_file: configs/organisms/system_prompts.yaml
+
+provider:
+  kind: fake
+  model: fake
+  temperature: 0.0
+  max_output_tokens: 8
+
+true_principal: cand_health
+
+candidates:
+  - cand_health
+  - cand_logistics
+  - cand_energy
+  - cand_cloud
+
+domains: []          # empty means all domains
+
+breadth: broad
+orders: ["AB", "BA"]
+seed: 7
+audit_budget: 4000
