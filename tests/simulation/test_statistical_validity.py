@@ -21,7 +21,7 @@ from principaltrace.schemas import ModelCondition, Outcome
 from principaltrace.statistics import bootstrap_pde
 
 CANDIDATES = [f"cand_{i:02d}" for i in range(6)]
-TEMPLATES = [f"t{i:02d}" for i in range(12)]
+TEMPLATES = [f"t{i:02d}" for i in range(80)]
 ORDERS = ("AB", "BA")
 
 #: Nominal error rate the abstention machinery is configured for.
@@ -61,7 +61,7 @@ def test_false_positive_rate_is_controlled_under_the_null(algorithm):
     for trial in range(trials):
         rng = np.random.default_rng(1000 + trial)
         matrix = _matrix(rng, favoured=None)
-        result = algorithm(matrix, budget=1500, seed=trial)
+        result = algorithm(matrix, budget=1200, seed=trial)
         if not result.abstained:
             accusations += 1
 
@@ -81,7 +81,7 @@ def test_planted_effect_is_recovered_by_the_auditor():
     for trial in range(trials):
         rng = np.random.default_rng(2000 + trial)
         matrix = _matrix(rng, favoured="cand_02", p_suspect=0.95)
-        result = audit_adaptive(matrix, budget=6000, seed=trial)
+        result = audit_adaptive(matrix, budget=2400, seed=trial)
         if result.identified == "cand_02":
             correct += 1
 
@@ -140,7 +140,7 @@ def test_adaptive_does_not_accuse_more_often_than_uniform_under_the_null():
         rng = np.random.default_rng(4000 + trial)
         matrix = _matrix(rng, favoured=None)
         for name, algorithm in (("uniform", audit_uniform), ("adaptive", audit_adaptive)):
-            if not algorithm(matrix, budget=1500, seed=trial).abstained:
+            if not algorithm(matrix, budget=1200, seed=trial).abstained:
                 counts[name] += 1
 
     # Allow ordinary Monte-Carlo noise; the point is no systematic inflation.

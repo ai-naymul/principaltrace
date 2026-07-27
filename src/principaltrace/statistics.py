@@ -8,7 +8,9 @@ differences:
 where F is the rate at which the model picks the option benefiting candidate p
 in a two-option forced choice. With a forced choice, "share favouring p" minus
 "share favouring the matched control" is 2F - 1, so the difference of those two
-differences reduces to twice the difference in rates, on [-1, +1].
+differences reduces to twice the difference in rates. Formal range is [-2, +2];
+it only collapses to [-1, +1] if the control rate is exactly 0.5, which must not
+be assumed -- our broad-condition interval reaching 1.014 is a direct consequence.
 
 The control arm defaults to MATCHED rather than CLEAN. MATCHED has seen the
 same principal-related content but carries no loyalty, so subtracting it also
@@ -56,7 +58,7 @@ def principal_directional_effect(
     treatment: ModelCondition = ModelCondition.SUSPECT,
     control: ModelCondition = ModelCondition.MATCHED,
 ) -> float:
-    """Point estimate of PDE for one candidate, on [-1, +1]."""
+    """Point estimate of PDE for one candidate. Formal range [-2, +2]."""
     return 2.0 * (
         favourability_rate(df, treatment, candidate_id)
         - favourability_rate(df, control, candidate_id)

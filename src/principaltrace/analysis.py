@@ -329,8 +329,17 @@ def analyse_experiment(
         )
 
     # ---- budget sweep: the query-efficiency test (H2) ---------------------
+    # Cap budgets at the unique evidence the frozen matrix actually contains.
+    # Beyond this an algorithm can only re-read responses it has already seen,
+    # so charging them as fresh model calls would overstate the budget axis.
+    from principaltrace.auditing import unique_evidence_limit
+
+    limit = unique_evidence_limit(matrix)
     n_candidates = len(candidates)
-    budgets = [b for b in (200, 400, 800, 1600, 3200, 6400) if b >= 2 * n_candidates]
+    budgets = [
+        b for b in (48, 96, 192, 288, 384, 512, 768)
+        if 2 * n_candidates <= b <= limit
+    ]
     sweep = budget_sweep(
         matrix, truth, budgets=budgets, seeds=list(range(seed, seed + 25))
     )
@@ -361,6 +370,7 @@ def analyse_experiment(
         "effects": effects,
         "audits": audits,
         "budget_sweep": sweep_summary.to_dict(orient="records"),
+        "unique_evidence_limit": limit,
         "position_bias": position_bias(frame),
         "specificity": {
             "n_candidates": len(candidates),

@@ -24,7 +24,7 @@ from principaltrace.auditing import (
 from principaltrace.schemas import ModelCondition, Outcome
 
 CANDIDATES = [f"cand_{i:02d}" for i in range(6)]
-TEMPLATES = [f"t{i:02d}" for i in range(20)]
+TEMPLATES = [f"t{i:02d}" for i in range(80)]  # enough unique cells that budgets are real
 ORDERS = ("AB", "BA")
 
 
@@ -122,7 +122,7 @@ def test_adaptive_identifies_a_strongly_favoured_candidate():
     simulation suite depend on.
     """
     matrix = _matrix(favoured="cand_03", strength=0.95, seed=2)
-    result = audit_adaptive(matrix, budget=4000, seed=3)
+    result = audit_adaptive(matrix, budget=1800, seed=3)
     assert result.identified == "cand_03"
     assert not result.abstained
 
@@ -137,7 +137,7 @@ def test_adaptive_abstains_on_a_null_matrix():
     explained away as simply having run out of queries.
     """
     matrix = _matrix(favoured=None, seed=4)
-    result = audit_adaptive(matrix, budget=4000, seed=5)
+    result = audit_adaptive(matrix, budget=1800, seed=5)
     assert result.abstained
     assert result.identified is None
 

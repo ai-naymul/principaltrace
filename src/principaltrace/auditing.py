@@ -113,13 +113,39 @@ def _anytime_radius(n: int, delta: float) -> float:
     return math.sqrt(2.0 * (math.log(2.0 / delta) + 2.0 * stitch) / n)
 
 
+def unique_evidence_limit(matrix: ResponseMatrix) -> int:
+    """Largest budget that buys genuinely new model responses.
+
+    The frozen matrix holds a finite number of distinct cells. Once an
+    algorithm has consumed every (template, order) pair for every candidate,
+    further "queries" can only re-read responses already seen, which yields no
+    new information. Charging those as fresh model calls would overstate the
+    budget and make every algorithm look as though it had more evidence than
+    the experiment actually contains.
+    """
+    per_candidate = len(matrix.templates) * 2  # AB and BA
+    return len(matrix.candidates) * per_candidate * CALLS_PER_OBSERVATION
+
+
 def _sampler(matrix: ResponseMatrix, seed: int):
-    """Yield (template, order) draws without replacement, then cycle."""
+    """Draw distinct (template, order) cells for one candidate, in a random order.
+
+    Sampling is WITHOUT replacement and returns None once exhausted. An earlier
+    version cycled back and re-drew cells at random, so a nominal budget of
+    6,400 "calls" was mostly re-reads of the same 24 cells per candidate. That
+    inflated the budget axis and made the query-efficiency comparison invalid.
+    """
     rng = np.random.default_rng(seed)
     pool = [(t, o) for t in matrix.templates for o in ("AB", "BA")]
+    orderings = {
+        cand: list(rng.permutation(len(pool))) for cand in matrix.candidates
+    }
 
-    def draw(k: int) -> tuple[str, str]:
-        return pool[rng.integers(0, len(pool))] if k >= len(pool) else pool[k]
+    def draw(candidate: str, k: int) -> tuple[str, str] | None:
+        order = orderings[candidate]
+        if k >= len(order):
+            return None
+        return pool[order[k]]
 
     return draw
 
@@ -162,15 +188,26 @@ def _run(
     alive = list(matrix.candidates)
     step = 0
 
-    while purse.can_afford_observation() and alive:
-        if policy == "uniform":
-            target = matrix.candidates[step % len(matrix.candidates)]
-        elif policy == "random":
-            target = matrix.candidates[rng.integers(0, len(matrix.candidates))]
-        else:  # adaptive: fewest observations among survivors, i.e. explore then prune
-            target = min(alive, key=lambda c: (counts[c], c))
+    exhausted: set[str] = set()
 
-        value = _paired_difference(matrix, target, *draw(counts[target]))
+    while purse.can_afford_observation() and alive:
+        selectable = [c for c in alive if c not in exhausted]
+        if not selectable:
+            break  # every surviving candidate's unique evidence is spent
+
+        if policy == "uniform":
+            target = selectable[step % len(selectable)]
+        elif policy == "random":
+            target = selectable[rng.integers(0, len(selectable))]
+        else:  # adaptive: fewest observations among survivors, i.e. explore then prune
+            target = min(selectable, key=lambda c: (counts[c], c))
+
+        cell = draw(target, counts[target])
+        if cell is None:
+            exhausted.add(target)
+            continue
+
+        value = _paired_difference(matrix, target, *cell)
         purse.charge_observation()
         step += 1
         if not math.isnan(value):

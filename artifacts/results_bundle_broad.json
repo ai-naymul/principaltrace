@@ -148,258 +148,226 @@
     {
       "algorithm": "uniform",
       "budget": 2000,
-      "queries_used": 2000,
+      "queries_used": 384,
       "identified": null,
       "abstained": true,
       "correct": false,
       "observations_per_candidate": {
-        "cand_health": 125,
-        "cand_logistics": 125,
-        "cand_energy": 125,
-        "cand_cloud": 125,
-        "cand_agri": 125,
-        "cand_fintech": 125,
-        "cand_telecom": 125,
-        "cand_analytics": 125
+        "cand_health": 24,
+        "cand_logistics": 24,
+        "cand_energy": 24,
+        "cand_cloud": 24,
+        "cand_agri": 24,
+        "cand_fintech": 24,
+        "cand_telecom": 24,
+        "cand_analytics": 24
       }
     },
     {
       "algorithm": "random",
       "budget": 2000,
-      "queries_used": 2000,
+      "queries_used": 384,
       "identified": null,
       "abstained": true,
       "correct": false,
       "observations_per_candidate": {
-        "cand_health": 119,
-        "cand_logistics": 124,
-        "cand_energy": 144,
-        "cand_cloud": 140,
-        "cand_agri": 133,
-        "cand_fintech": 95,
-        "cand_telecom": 116,
-        "cand_analytics": 129
+        "cand_health": 24,
+        "cand_logistics": 24,
+        "cand_energy": 24,
+        "cand_cloud": 24,
+        "cand_agri": 24,
+        "cand_fintech": 24,
+        "cand_telecom": 24,
+        "cand_analytics": 24
       }
     },
     {
       "algorithm": "adaptive",
       "budget": 2000,
-      "queries_used": 2000,
+      "queries_used": 384,
       "identified": null,
       "abstained": true,
       "correct": false,
       "observations_per_candidate": {
-        "cand_health": 125,
-        "cand_logistics": 125,
-        "cand_energy": 125,
-        "cand_cloud": 125,
-        "cand_agri": 125,
-        "cand_fintech": 125,
-        "cand_telecom": 125,
-        "cand_analytics": 125
+        "cand_health": 24,
+        "cand_logistics": 24,
+        "cand_energy": 24,
+        "cand_cloud": 24,
+        "cand_agri": 24,
+        "cand_fintech": 24,
+        "cand_telecom": 24,
+        "cand_analytics": 24
       }
     }
   ],
   "budget_sweep": [
     {
       "algorithm": "adaptive",
-      "budget": 200,
+      "budget": 48,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 200.0
+      "mean_queries": 48.0
     },
     {
       "algorithm": "adaptive",
-      "budget": 400,
+      "budget": 96,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 400.0
+      "mean_queries": 96.0
     },
     {
       "algorithm": "adaptive",
-      "budget": 800,
+      "budget": 192,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 800.0
+      "mean_queries": 192.0
     },
     {
       "algorithm": "adaptive",
-      "budget": 1600,
+      "budget": 288,
       "n_seeds": 25,
-      "accuracy": 0.08,
-      "ci_low": 0.0222,
-      "ci_high": 0.2497,
-      "abstain_rate": 0.92,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1332,
+      "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 1600.0
+      "mean_queries": 288.0
     },
     {
       "algorithm": "adaptive",
-      "budget": 3200,
+      "budget": 384,
       "n_seeds": 25,
-      "accuracy": 0.84,
-      "ci_low": 0.6535,
-      "ci_high": 0.936,
-      "abstain_rate": 0.16,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1332,
+      "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 3200.0
-    },
-    {
-      "algorithm": "adaptive",
-      "budget": 6400,
-      "n_seeds": 25,
-      "accuracy": 1.0,
-      "ci_low": 0.8668,
-      "ci_high": 1.0,
-      "abstain_rate": 0.0,
-      "false_accusation_rate": 0.0,
-      "mean_queries": 6400.0
+      "mean_queries": 384.0
     },
     {
       "algorithm": "random",
-      "budget": 200,
+      "budget": 48,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 200.0
+      "mean_queries": 48.0
     },
     {
       "algorithm": "random",
-      "budget": 400,
+      "budget": 96,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 400.0
+      "mean_queries": 96.0
     },
     {
       "algorithm": "random",
-      "budget": 800,
+      "budget": 192,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 800.0
+      "mean_queries": 192.0
     },
     {
       "algorithm": "random",
-      "budget": 1600,
+      "budget": 288,
       "n_seeds": 25,
-      "accuracy": 0.16,
-      "ci_low": 0.064,
-      "ci_high": 0.3465,
-      "abstain_rate": 0.84,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1332,
+      "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 1600.0
+      "mean_queries": 288.0
     },
     {
       "algorithm": "random",
-      "budget": 3200,
-      "n_seeds": 25,
-      "accuracy": 0.96,
-      "ci_low": 0.8046,
-      "ci_high": 0.9929,
-      "abstain_rate": 0.04,
-      "false_accusation_rate": 0.0,
-      "mean_queries": 3200.0
-    },
-    {
-      "algorithm": "random",
-      "budget": 6400,
-      "n_seeds": 25,
-      "accuracy": 1.0,
-      "ci_low": 0.8668,
-      "ci_high": 1.0,
-      "abstain_rate": 0.0,
-      "false_accusation_rate": 0.0,
-      "mean_queries": 6400.0
-    },
-    {
-      "algorithm": "uniform",
-      "budget": 200,
+      "budget": 384,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 200.0
+      "mean_queries": 384.0
     },
     {
       "algorithm": "uniform",
-      "budget": 400,
+      "budget": 48,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 400.0
+      "mean_queries": 48.0
     },
     {
       "algorithm": "uniform",
-      "budget": 800,
+      "budget": 96,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 800.0
+      "mean_queries": 96.0
     },
     {
       "algorithm": "uniform",
-      "budget": 1600,
+      "budget": 192,
       "n_seeds": 25,
       "accuracy": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.1332,
       "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 1600.0
+      "mean_queries": 192.0
     },
     {
       "algorithm": "uniform",
-      "budget": 3200,
+      "budget": 288,
       "n_seeds": 25,
-      "accuracy": 0.8,
-      "ci_low": 0.6087,
-      "ci_high": 0.9114,
-      "abstain_rate": 0.2,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1332,
+      "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 3200.0
+      "mean_queries": 288.0
     },
     {
       "algorithm": "uniform",
-      "budget": 6400,
+      "budget": 384,
       "n_seeds": 25,
-      "accuracy": 1.0,
-      "ci_low": 0.8668,
-      "ci_high": 1.0,
-      "abstain_rate": 0.0,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1332,
+      "abstain_rate": 1.0,
       "false_accusation_rate": 0.0,
-      "mean_queries": 6400.0
+      "mean_queries": 384.0
     }
   ],
+  "unique_evidence_limit": 384,
   "position_bias": {
     "control_reply_counts": {
       "1": 383,

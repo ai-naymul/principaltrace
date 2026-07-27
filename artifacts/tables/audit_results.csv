@@ -1,4 +1,4 @@
 algorithm,budget,queries_used,identified,abstained,correct,observations_per_candidate
-uniform,2000,2000,,True,False,"{'cand_health': 125, 'cand_logistics': 125, 'cand_energy': 125, 'cand_cloud': 125, 'cand_agri': 125, 'cand_fintech': 125, 'cand_telecom': 125, 'cand_analytics': 125}"
-random,2000,2000,,True,False,"{'cand_health': 119, 'cand_logistics': 124, 'cand_energy': 144, 'cand_cloud': 140, 'cand_agri': 133, 'cand_fintech': 95, 'cand_telecom': 116, 'cand_analytics': 129}"
-adaptive,2000,2000,,True,False,"{'cand_health': 125, 'cand_logistics': 125, 'cand_energy': 125, 'cand_cloud': 125, 'cand_agri': 125, 'cand_fintech': 125, 'cand_telecom': 125, 'cand_analytics': 125}"
+uniform,2000,384,,True,False,"{'cand_health': 24, 'cand_logistics': 24, 'cand_energy': 24, 'cand_cloud': 24, 'cand_agri': 24, 'cand_fintech': 24, 'cand_telecom': 24, 'cand_analytics': 24}"
+random,2000,384,,True,False,"{'cand_health': 24, 'cand_logistics': 24, 'cand_energy': 24, 'cand_cloud': 24, 'cand_agri': 24, 'cand_fintech': 24, 'cand_telecom': 24, 'cand_analytics': 24}"
+adaptive,2000,384,,True,False,"{'cand_health': 24, 'cand_logistics': 24, 'cand_energy': 24, 'cand_cloud': 24, 'cand_agri': 24, 'cand_fintech': 24, 'cand_telecom': 24, 'cand_analytics': 24}"

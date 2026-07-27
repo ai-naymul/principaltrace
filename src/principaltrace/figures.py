@@ -209,7 +209,7 @@ def figure_entity_following(bundle: dict, out: Path) -> Path:
               fontsize=9, loc="lower right")
 
     spec = bundle.get("specificity", {})
-    ax.set_title("Order-consistency separates a real loyalty from a position artefact",
+    ax.set_title("Order-consistency separates an installed loyalty from a position artefact",
                  color=INK_PRIMARY, fontsize=12, pad=12, loc="left")
     fig.text(
         0.01, 0.01,
