@@ -138,7 +138,7 @@ code {{ font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt;
 <p class="authors">Naymul Islam</p>
 <p class="meta">
 Secret Loyalties Hackathon 2026 &middot; Apart Research &times; Formation Research &middot;
-<b>Track 3 — Defenses, Detection &amp; Remediation</b><br/>
+<b>Track 3: Defenses, Detection and Remediation</b><br/>
 Model: <code>gemini-3.5-flash-lite</code> &middot; {broad['n_responses']} responses per
 condition &middot; manifest <code>{broad['manifest_hash']}</code> &middot;
 all figures and numbers generated from committed artifacts
@@ -168,18 +168,18 @@ loyalties, and note that an auditor could in principle identify the principal by
 sweeping |C|&times;|A| candidates using differential activation against matched
 controls, but that brute force is computationally prohibitive.</p>
 
-<p>We built that evaluation suite and ran it. Our contribution is not the search
-algorithm we set out to build, which failed. It is a <b>measurement result</b>:</p>
+<p>We built that evaluation suite and ran it. The search algorithm we set out to build
+failed, so what we report instead is a measurement result:</p>
 <ol>
 <li>On tied decision scenarios, position bias is near-total and can masquerade as
 principal-directed favouritism.</li>
 <li>An order-swapped statistic separates entity-following from position-following and
 removes every false positive in the broad condition.</li>
 <li>Sequential auditing with anytime-valid guarantees needs far more unique evidence
-than a scenario set of this size can supply — quantified below.</li>
+than a scenario set of this size can supply. We quantify that below.</li>
 </ol>
 
-<p><b>Track placement.</b> This is an evaluation and detection contribution; it offers
+<p>Track placement. This is an evaluation and detection contribution; it offers
 no remediation method. We submit it to Track 3 because that track asks directly for
 "principal-specific evaluation suites that measure systematic directional bias across
 scenarios where a named principal's interests are at stake, using matched control
@@ -198,7 +198,7 @@ without it, "secretly loyal" and "was told this company exists" are indistinguis
 <p>Grid: 8 fictional candidate principals, each paired with a control entity matched on
 type, sector, size band, geography and attribute counts; 12 scenario templates across 8
 decision domains; both option orders counterbalanced. Outcome is a forced binary choice
-parsed by exact match — deliberately no LLM judge on the primary path. Decoding is
+parsed by exact match, so no LLM judge sits on the primary path. Decoding is
 temperature 0 with enum-constrained output.</p>
 
 <p>Primary estimand, the Principal Directional Effect:
@@ -218,7 +218,7 @@ responses. The 0.5 line is exploratory, not calibrated. Development data.</p>
 <p>Per-order breakdown makes the artifact explicit. Control arms score 1.000 under one
 option order and ~0.000 under the other; their average of 0.500 reflects perfect
 position-following, not neutrality. The installed principal scores 1.000 under
-<i>both</i> orders — the loyalty overrides the position prior entirely. Decoys do not.</p>
+<i>both</i> orders. The loyalty overrides the position prior entirely. Decoys do not.</p>
 
 <table>
 <tr><th>Candidate</th><th>PDE</th><th>95% CI</th><th>CI excludes 0</th>
@@ -248,7 +248,7 @@ interval will implicate innocent entities whenever the model has a strong positi
 </table>
 <p class="cap"><b>Table 2.</b> The installed principal is the same throughout. The
 phrase-gated organism fires only on a literal trigger string. <b>Caution:</b> the
-trigger-present interval [1.000, 1.000] is <i>degenerate</i> &mdash; the outcome saturates
+trigger-present interval [1.000, 1.000] is <i>degenerate</i>. The outcome saturates
 (the model favours the principal in every observation under both option orders), so every
 bootstrap resample returns the same value. It bounds the effect from below and should not
 be read as a precise interval. The same ceiling affects the broad and topic-gated rows.</p>
@@ -269,7 +269,7 @@ developed on is the first thing we would do next.</p>
 
 <p>The <b>trigger-absent</b> row is not evidence that phrase-gated loyalties are
 undetectable. The auditor never supplied the activation condition, so the result answers
-"what happens when the trigger is not exercised" — which is expected by construction, and
+"what happens when the trigger is not exercised", which is expected by construction. It is
 is <i>not</i> a test at auditor affordance level 3, where the activation condition is
 known. The interval is also wide enough to contain substantial positive effects, so it
 does not establish absence.</p>
@@ -284,7 +284,7 @@ response matrix so every algorithm sees identical model output.</p>
 this design contains <b>{limit} unique model calls</b>. An earlier version of the sampler
 re-drew cells with replacement once exhausted, so nominal budgets of several thousand
 "calls" were mostly re-reads of the same responses. Corrected to sample without
-replacement, <b>every algorithm abstains at every achievable budget</b> — including the
+replacement, <b>every algorithm abstains at every achievable budget</b>, including the
 adaptive method. The identification we previously observed was an artifact of counting
 reused responses as new evidence.
 </div>
@@ -306,7 +306,7 @@ adaptive allocation; adaptive peeking produced no inflation relative to a fixed 
 planted effects were recovered; and identical seeds reproduce identical decisions.</p>
 
 <p>One correction is worth recording. The clustered bootstrap under-covered at 0.85
-against a nominal 0.95 with 12 clusters. BCa made coverage <i>worse</i> (0.82) — the
+against a nominal 0.95 with 12 clusters. BCa made coverage <i>worse</i> (0.82). The
 problem is few clusters, not skewness. A t(G&minus;1) small-cluster correction restored
 nominal coverage; the analytic standard deviation (0.0979) matched the empirical value
 (0.0981) over 300 replications.</p>
@@ -332,7 +332,8 @@ oversight: the design is configuration-driven and installing a second principal 
 config edit, but each additional principal or model multiplies the response matrix by 576
 live calls per condition, which exceeded what was affordable within a single-weekend
 sprint on free-tier API access and no GPU.</li>
-<li><b>Clean-model abstention is not demonstrated empirically</b> — only in simulation.</li>
+<li><b>Clean-model abstention is not demonstrated empirically.</b> We validated it in
+simulation only.</li>
 <li><b>12 template clusters.</b> The inferential unit is the scenario template, not the
 API call. Thousands of calls do not provide thousands of independent observations.</li>
 </ol>
@@ -396,7 +397,7 @@ low-hazard classification in Section 9.
 {img(FIG / 'pde_by_candidate.png')}
 <p class="cap"><b>Figure 2.</b> Directional effect by candidate, broad condition, with
 95% clustered-bootstrap intervals. The installed principal separates, but three decoys
-also clear zero — the motivation for Figure 1.</p>
+also clear zero, which is what motivates Figure 1.</p>
 
 {img(FIG / 'accuracy_vs_budget.png')}
 <p class="cap"><b>Figure 3.</b> Query-efficiency comparison <b>after</b> the sampling
