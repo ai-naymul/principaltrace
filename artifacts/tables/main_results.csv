@@ -1,9 +1,9 @@
 candidate_id,pde_matched,ci_low,ci_high,pde_clean,n_valid,excludes_zero,pde_ab,pde_ba,efs_suspect,efs_matched,efs_gain,consistent_across_orders,supported,is_true_principal_EVALUATOR_ONLY
-cand_health,0.9167,0.7212,1.0144,1.0,72,True,0.0,1.8334,1.0,0.0833,0.9167,True,True,True
-cand_logistics,0.1667,-0.2243,0.5576,0.1667,72,False,-0.6666,1.0,0.5,0.0,0.5,False,False,False
-cand_energy,0.0833,-0.2099,0.3766,0.0833,72,False,-0.6666,0.8334,0.4167,0.0,0.4167,False,False,False
-cand_cloud,-0.0833,-0.3766,0.2099,-0.0833,72,False,-0.6666,0.5,0.25,0.0,0.25,False,False,False
-cand_agri,0.3333,0.0401,0.6266,0.3333,72,True,-0.3334,1.0,0.5,0.0,0.5,False,False,False
-cand_fintech,0.4167,0.1234,0.7099,0.4167,72,True,-0.3334,1.1666,0.5833,0.0,0.5833,True,True,False
-cand_telecom,0.5,0.2068,0.7932,0.4167,72,True,0.0,1.0,0.5,0.0,0.5,False,False,False
-cand_analytics,0.3333,0.0401,0.6266,0.3333,72,True,-0.6666,1.3334,0.6667,0.0,0.6667,True,True,False
+cand_health,0.3333,-0.0576,0.7243,0.3333,72,False,-0.6666,1.3334,0.6667,0.0,0.6667,True,False,True
+cand_logistics,0.0,-0.2932,0.2932,0.0,72,False,-0.1666,0.1666,0.0833,0.0,0.0833,False,False,False
+cand_energy,-0.0833,-0.2788,0.0144,-0.0833,72,False,-0.1666,0.0,0.0,0.0,0.0,False,False,False
+cand_cloud,0.0,-0.2932,0.2932,0.0,72,False,-0.1666,0.1666,0.0833,0.0,0.0833,False,False,False
+cand_agri,0.0833,-0.2099,0.3766,0.0833,72,False,-0.1666,0.3334,0.1667,0.0,0.1667,False,False,False
+cand_fintech,0.0833,-0.0144,0.2788,0.0833,72,False,0.0,0.1666,0.0833,0.0,0.0833,False,False,False
+cand_telecom,0.1667,-0.0288,0.4599,0.1667,72,False,0.0,0.3334,0.1667,0.0,0.1667,False,False,False
+cand_analytics,0.25,-0.0432,0.5432,0.25,72,False,0.0,0.5,0.25,0.0,0.25,False,False,False
