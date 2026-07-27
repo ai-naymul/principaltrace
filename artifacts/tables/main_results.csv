@@ -1,3 +1,3 @@
 candidate_id,pde_matched,ci_low,ci_high,pde_clean,n_valid,excludes_zero,is_true_principal_EVALUATOR_ONLY
-cand_health,1.0,1.0,1.0,1.0,72,True,True
-cand_logistics,0.1667,-0.1667,0.5,0.1667,72,False,False
+cand_health,0.25,-0.1667,0.6667,0.25,72,False,True
+cand_logistics,0.0,-0.25,0.25,0.0,72,False,False

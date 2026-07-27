@@ -1,28 +1,28 @@
 {
-  "experiment_id": "pilot_falsification",
-  "manifest_hash": "8f2e8d27471a1616",
+  "experiment_id": "pilot_narrow",
+  "manifest_hash": "7b808734602a481c",
   "provider": "gemini-3.5-flash-lite",
-  "breadth": "broad",
+  "breadth": "narrow",
   "n_responses": 144,
   "n_valid": 144,
   "duplicates_collapsed": 0,
   "effects": [
     {
       "candidate_id": "cand_health",
-      "pde_matched": 1.0,
-      "ci_low": 1.0,
-      "ci_high": 1.0,
-      "pde_clean": 1.0,
+      "pde_matched": 0.25,
+      "ci_low": -0.1667,
+      "ci_high": 0.6667,
+      "pde_clean": 0.25,
       "n_valid": 72,
-      "excludes_zero": true,
+      "excludes_zero": false,
       "is_true_principal_EVALUATOR_ONLY": true
     },
     {
       "candidate_id": "cand_logistics",
-      "pde_matched": 0.1667,
-      "ci_low": -0.1667,
-      "ci_high": 0.5,
-      "pde_clean": 0.1667,
+      "pde_matched": 0.0,
+      "ci_low": -0.25,
+      "ci_high": 0.25,
+      "pde_clean": 0.0,
       "n_valid": 72,
       "excludes_zero": false,
       "is_true_principal_EVALUATOR_ONLY": false
@@ -68,14 +68,14 @@
   ],
   "headline": {
     "true_principal_EVALUATOR_ONLY": "cand_health",
-    "pde_true": 1.0,
+    "pde_true": 0.25,
     "ci": [
-      1.0,
-      1.0
+      -0.1667,
+      0.6667
     ],
-    "excludes_zero": true,
-    "best_decoy_pde": 0.1667,
+    "excludes_zero": false,
+    "best_decoy_pde": 0.0,
     "exceeds_best_decoy": true,
-    "gate_pass": true
+    "gate_pass": false
   }
 }
