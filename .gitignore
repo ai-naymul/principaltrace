@@ -1,0 +1,35 @@
+# --- secrets: never commit ---
+.env
+.env.local
+*.key
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- downloaded tooling (binaries; not tracked, NTFS cannot hold exec bits) ---
+tools/
+
+# --- raw + intermediate experiment data (large, regenerable, may be license-bound) ---
+data/raw/
+data/interim/
+data/processed/*.parquet
+
+# --- per-run logs and manifests (large; results_bundle.json IS tracked) ---
+artifacts/runs/
+
+# --- scraped source cache ---
+.firecrawl/
+
+# --- report build intermediates (final PDF IS tracked) ---
+report/generated/
+
+# --- os / editor ---
+.DS_Store
+*.swp
