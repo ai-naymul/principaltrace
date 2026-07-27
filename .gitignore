@@ -33,3 +33,7 @@ report/generated/
 # --- os / editor ---
 .DS_Store
 *.swp
+
+# vendored third-party agent skills (installed locally, not redistributed)
+.agents/
+skills-lock.json

@@ -184,7 +184,7 @@ Classification: **P** = primary/official, **S** = secondary.
 | Firecrawl CLI | ✓ v1.14.8, authenticated, 75,148/100,000 credits |
 | ollama | ✓ running; only `qwen2.5-coder:3b` (Q4_K_M, 1.9 GB) — a *coding* model, unsuitable as judge or subject |
 | `GEMINI_API_KEY` in env | ✗ not exported (user holds a key; must be placed in `.env`) |
-| git | ✗ **not a repository**, and no parent repo up to the `/media/escobar` mount |
+| git | ✗ **not a repository**, and no parent repo up to the volume mount point |
 
 ---
 

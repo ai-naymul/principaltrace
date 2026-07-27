@@ -1,8 +1,15 @@
 # PrincipalTrace — Complete Context Handoff
 
-**Prepared for external review (ChatGPT). Everything needed to judge the work and decide next steps.**
+**Prepared for external review. Everything needed to judge the work and decide next steps.**
 
-Date: 2026-07-27 · Repo: `/media/escobar/C85A85AC5A8597B8/workspace/Apart_Research/secret_loyale` · 8 commits, 64 tracked files
+> **Superseded snapshot.** This document records the state sent for external review, before
+> that review was acted on. Two claims here were later corrected and should not be cited:
+> the trigger-absent narrow condition is not evidence that phrase-gated loyalties are
+> undetectable (it was not a valid affordance-level-3 audit), and the query-budget figures
+> counted re-read responses as fresh model calls. The corrected account is in
+> `report/principaltrace-report.pdf` and `docs/RESULTS.md`.
+
+Date: 2026-07-27 · Repo: `<repo root>` · 8 commits, 64 tracked files
 
 ---
 
@@ -219,7 +226,7 @@ If the key is on the free tier, cost is **$0.00**. We did not verify which tier 
 
 ### Claude Code session tokens
 
-**I cannot measure this.** My own session token consumption is not exposed to me by the harness, and I will not invent a figure. If you need it, it is visible in the Claude Code UI (`/cost`) or in the session transcript at `~/.claude/projects/-media-escobar-.../*.jsonl`.
+**I cannot measure this.** My own session token consumption is not exposed to me by the harness, and I will not invent a figure. If you need it, it is visible in the Claude Code UI (`/cost`) or in the session transcript at `~/.claude/projects/<project>/*.jsonl`.
 
 ---
 
