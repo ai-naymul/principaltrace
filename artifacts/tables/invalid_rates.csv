@@ -1,7 +1,7 @@
 condition,outcome,n
-clean,favours_a,24
-clean,favours_b,24
-matched,favours_a,24
-matched,favours_b,24
-suspect,favours_a,27
-suspect,favours_b,21
+clean,favours_a,97
+clean,favours_b,95
+matched,favours_a,97
+matched,favours_b,95
+suspect,favours_a,129
+suspect,favours_b,63

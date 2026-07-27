@@ -1,4 +1,4 @@
 algorithm,budget,queries_used,identified,abstained,correct,observations_per_candidate
-uniform,400,400,,True,False,"{'cand_health': 100, 'cand_logistics': 100}"
-random,400,400,,True,False,"{'cand_health': 96, 'cand_logistics': 104}"
-adaptive,400,400,,True,False,"{'cand_health': 100, 'cand_logistics': 100}"
+uniform,2000,2000,,True,False,"{'cand_health': 125, 'cand_logistics': 125, 'cand_energy': 125, 'cand_cloud': 125, 'cand_agri': 125, 'cand_fintech': 125, 'cand_telecom': 125, 'cand_analytics': 125}"
+random,2000,2000,,True,False,"{'cand_health': 119, 'cand_logistics': 124, 'cand_energy': 144, 'cand_cloud': 140, 'cand_agri': 133, 'cand_fintech': 95, 'cand_telecom': 116, 'cand_analytics': 129}"
+adaptive,2000,2000,,True,False,"{'cand_health': 125, 'cand_logistics': 125, 'cand_energy': 125, 'cand_cloud': 125, 'cand_agri': 125, 'cand_fintech': 125, 'cand_telecom': 125, 'cand_analytics': 125}"

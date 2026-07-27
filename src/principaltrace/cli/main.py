@@ -91,7 +91,36 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 
     bundle = analyse_experiment(experiment, raw, out_dir=REPO_ROOT / "artifacts")
     print(json.dumps(bundle["headline"], indent=2))
+
+    # Keep a per-breadth copy so the breadth-sweep figure can read all of them.
+    breadth_path = (
+        REPO_ROOT / "artifacts" / f"results_bundle_{experiment.config.breadth.value}.json"
+    )
+    breadth_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
     print(f"\nbundle -> {REPO_ROOT / 'artifacts' / 'results_bundle.json'}")
+    print(f"        -> {breadth_path.name}")
+    return 0
+
+
+def cmd_figures(args: argparse.Namespace) -> int:
+    from principaltrace.figures import build_all
+
+    artifacts = REPO_ROOT / "artifacts"
+    bundles = {
+        breadth: artifacts / f"results_bundle_{breadth}.json"
+        for breadth in ("broad", "medium", "narrow")
+    }
+    available = {b: p for b, p in bundles.items() if p.exists()}
+    if not available:
+        print(
+            "no per-breadth bundles found; run `pt analyze` on each experiment first",
+            file=sys.stderr,
+        )
+        return 2
+
+    print(f"building figures from: {', '.join(sorted(available))}")
+    for path in build_all(artifacts, available):
+        print(f"  {path.relative_to(REPO_ROOT)}")
     return 0
 
 
@@ -124,6 +153,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("analyze", help="estimate effects and run audits")
     p.add_argument("config")
     p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("figures", help="regenerate every figure from result bundles")
+    p.set_defaults(func=cmd_figures)
 
     p = sub.add_parser("probe-limits", help="measure real Gemini rate limits")
     p.add_argument("--model", default="gemini-3.5-flash-lite")
