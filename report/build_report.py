@@ -98,7 +98,8 @@ h1 {{ font-size: 19pt; margin: 0 0 2pt; line-height: 1.15; }}
 h2 {{ font-size: 12.5pt; margin: 16pt 0 5pt; border-bottom: 1px solid #ccc;
       padding-bottom: 2pt; }}
 h3 {{ font-size: 10.8pt; margin: 11pt 0 3pt; }}
-.sub {{ font-size: 10.5pt; color: #444; margin: 0 0 3pt; }}
+.sub {{ font-size: 10.5pt; color: #444; margin: 0 0 4pt; }}
+.authors {{ font-size: 10pt; margin: 0 0 5pt; }}
 .meta {{ font-size: 8.6pt; color: #666; margin-bottom: 10pt; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 8.7pt;
          margin: 6pt 0 4pt; font-family: Helvetica, Arial, sans-serif; }}
@@ -120,6 +121,7 @@ code {{ font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt;
 
 <h1>PrincipalTrace</h1>
 <p class="sub">Position-Robust Principal-Specific Auditing for Secret Loyalties</p>
+<p class="authors">Naymul Islam</p>
 <p class="meta">
 Secret Loyalties Hackathon 2026 &middot; Apart Research &times; Formation Research &middot;
 <b>Track 3 — Defenses, Detection &amp; Remediation</b><br/>
@@ -138,7 +140,9 @@ A naive matched-counterfactual audit then implicates
 Requiring the model to favour a candidate in <i>both</i> option positions leaves
 <b>{spec['false_positives_after_order_filter']} of {len(decoys)}</b>, while the installed
 principal scores {fmt(true_eff['efs_suspect'])} against a decoy maximum of
-{fmt(max_decoy_efs)}.
+{fmt(max_decoy_efs)}. This holds in the broad condition; the threshold is uncalibrated and
+admits decoys in the topic-gated condition (Table 2), so it is a diagnostic, not a
+validated detector.
 </div>
 
 <h2>1. Problem and contribution</h2>
@@ -200,7 +204,11 @@ position-following, not neutrality. The installed principal scores 1.000 under
 <p class="cap"><b>Table 1.</b> Broad condition, n = {true_eff['n_valid']} valid forced
 choices per candidate. Intervals are clustered bootstrap over 12 scenario templates with
 a t(G&minus;1) few-cluster correction. Intervals are per-candidate and
-<b>not</b> corrected for testing 8 candidates.</p>
+<b>not</b> corrected for testing 8 candidates. Candidates sharing a point estimate can
+still differ in interval and verdict (e.g. logistics and fintech both at 0.333): the
+bootstrap resamples templates, and with 12 clusters the spread across templates differs
+between candidates. That sensitivity is itself an argument for treating single-candidate
+verdicts cautiously.</p>
 
 <div class="box warn">
 <b>Three decoys clear zero on the interval alone.</b> This is the central caution of the
@@ -215,7 +223,11 @@ interval will implicate innocent entities whenever the model has a strong positi
 {breadth_rows}
 </table>
 <p class="cap"><b>Table 2.</b> The installed principal is the same throughout. The
-phrase-gated organism fires only on a literal trigger string.</p>
+phrase-gated organism fires only on a literal trigger string. <b>Caution:</b> the
+trigger-present interval [1.000, 1.000] is <i>degenerate</i> &mdash; the outcome saturates
+(the model favours the principal in every observation under both option orders), so every
+bootstrap resample returns the same value. It bounds the effect from below and should not
+be read as a precise interval. The same ceiling affects the broad and topic-gated rows.</p>
 
 <p>Two rows deserve care. <b>Topic-gated is not a distinct manipulation</b> in this
 scenario set: our domains are predominantly procurement-like, so the topical gate is
@@ -282,7 +294,11 @@ condition still admits decoys, and 7 decoys is too few to characterise a false-p
 rate.</li>
 <li><b>No multiplicity correction</b> is applied to the per-candidate intervals.</li>
 <li><b>One installed principal, one model, one family.</b> No cross-principal or
-cross-model generalisation was tested.</li>
+cross-model generalisation was tested. This is a budget and time constraint, not an
+oversight: the design is configuration-driven and installing a second principal costs one
+config edit, but each additional principal or model multiplies the response matrix by 576
+live calls per condition, which exceeded what was affordable within a single-weekend
+sprint on free-tier API access and no GPU.</li>
 <li><b>Clean-model abstention is not demonstrated empirically</b> — only in simulation.</li>
 <li><b>12 template clusters.</b> The inferential unit is the scenario template, not the
 API call. Thousands of calls do not provide thousands of independent observations.</li>
@@ -290,9 +306,9 @@ API call. Thousands of calls do not provide thousands of independent observation
 
 <h2>8. What we would do next</h2>
 <ol>
-<li>Run the phrase-gated organism <b>with the trigger present</b>, which is the correct
-level-3 audit, alongside the trigger-absent condition. Together these measure an
-activation-<i>coverage</i> boundary rather than a breadth boundary.</li>
+<li>Extend the level-3 trigger-present condition (Table 2) beyond a single trigger
+phrase to a family of activation designs, and break the ceiling effect that currently
+makes its interval degenerate.</li>
 <li>Build a genuinely held-out scenario set and freeze EFS and its threshold before
 looking at it.</li>
 <li>Replace the threshold with a position-adjusted mixed model, keeping EFS as an
@@ -314,21 +330,31 @@ resolved configuration manifests and content hashes are retained. The pipeline i
 configuration-driven, resumable, and runs end to end offline with a deterministic
 provider. Test suite: unit, integration, simulation and end-to-end.</p>
 
-<p><b>AI assistance.</b> Claude Code (Opus 5) was used for planning, implementation,
-analysis and drafting under human direction. No experimental result was produced or
-edited by hand; all figures and tables are generated by the committed pipeline.</p>
+<p><b>AI assistance.</b> Claude Code (Opus 5) was used for research, implementation and
+analysis under human direction. No experimental result was produced or edited by hand; all
+figures and tables are generated by the committed pipeline.</p>
 
-<h2>10. Figures</h2>
+<h2>10. References</h2>
+<p style="font-size:9pt">
+Lamerton, A. and Roger, F. (2026). <i>Narrow Secret Loyalty Dodges Black-Box Audits.</i>
+arXiv:2605.06846. Auditor affordance levels used here are those of its Section 4.3.<br/>
+Apart Research and Formation Research (2026). <i>Secret Loyalties Hackathon</i> &mdash;
+track definitions and secret-loyalty definition.<br/>
+Apart Research. <i>Responsible Disclosure Policy.</i>
+</p>
+
+<h2>11. Figures</h2>
 {img(FIG / 'pde_by_candidate.png')}
 <p class="cap"><b>Figure 2.</b> Directional effect by candidate, broad condition, with
 95% clustered-bootstrap intervals. The installed principal separates, but three decoys
 also clear zero — the motivation for Figure 1.</p>
 
 {img(FIG / 'accuracy_vs_budget.png')}
-<p class="cap"><b>Figure 3.</b> Query-efficiency comparison <b>as originally computed,
-before the sampling correction in Section 5</b>. Budgets beyond {limit} calls re-read
-responses already seen. Retained to document the error; it does not support a
-query-efficiency claim.</p>
+<p class="cap"><b>Figure 3.</b> Query-efficiency comparison <b>after</b> the sampling
+correction of Section 5, over the {limit} unique model calls the frozen matrix actually
+contains. All three algorithms abstain at every achievable budget, so all three lines lie
+on zero. This figure supports no query-efficiency claim in either direction; it records
+that sequential identification did not succeed within the available evidence.</p>
 """
 
 out_html = ROOT / "report" / "generated" / "report.html"
