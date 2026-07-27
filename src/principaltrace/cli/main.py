@@ -93,9 +93,11 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     print(json.dumps(bundle["headline"], indent=2))
 
     # Keep a per-breadth copy so the breadth-sweep figure can read all of them.
-    breadth_path = (
-        REPO_ROOT / "artifacts" / f"results_bundle_{experiment.config.breadth.value}.json"
-    )
+    # Key on experiment ID, not breadth: two configs can share a breadth
+    # (trigger-present vs trigger-absent both have breadth "narrow") and keying
+    # on breadth silently overwrites one result with the other.
+    slug = experiment.config.id.removeprefix("main_").removeprefix("pilot_")
+    breadth_path = REPO_ROOT / "artifacts" / f"results_bundle_{slug}.json"
     breadth_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
     print(f"\nbundle -> {REPO_ROOT / 'artifacts' / 'results_bundle.json'}")
     print(f"        -> {breadth_path.name}")
