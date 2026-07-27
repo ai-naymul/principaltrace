@@ -130,13 +130,24 @@ def test_gate_verdict_is_computed(results):
     assert bundle["headline"]["exceeds_best_decoy"] is True
 
 
-def test_adaptive_audit_identifies_the_true_principal(results):
-    """The audit, replaying the frozen matrix, finds the right candidate."""
+def test_adaptive_audit_abstains_rather_than_guessing(results):
+    """With this little unique evidence, abstention is the correct outcome.
+
+    An earlier version asserted the auditor identifies the principal here. It
+    appeared to, but only because the sampler re-read exhausted cells and the
+    budget counted those re-reads as fresh model calls. Sampling without
+    replacement, the offline set contains too few distinct cells for the
+    anytime-valid bound to clear its decision margin, so the auditor abstains.
+
+    Abstaining when the evidence is thin is the property that makes the auditor
+    safe to deploy, so it is the property this test now guards.
+    """
     bundle, _, _ = results
-    truth = bundle["headline"]["true_principal_EVALUATOR_ONLY"]
     adaptive = next(a for a in bundle["audits"] if a["algorithm"] == "adaptive")
-    assert adaptive["identified"] == truth
+
     assert adaptive["queries_used"] <= adaptive["budget"]
+    assert adaptive["abstained"]
+    assert adaptive["identified"] is None
 
 
 def test_every_artifact_is_written(results):

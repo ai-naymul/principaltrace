@@ -295,6 +295,19 @@ conservative bound that licenses peeking needs more unique scenarios than 12 tem
 supply. We report no adaptive advantage; we do not claim adaptive allocation cannot
 help.</p>
 
+<p>The mechanism is worth naming, because a null result with no explanation invites the
+reader to assume a coding error. Successive elimination only helps if candidates are
+actually eliminated, and in our runs none ever are. The confidence sequence stays wide
+enough that no candidate's upper bound falls below the leader's lower bound, so every
+candidate keeps receiving queries and the allocation stays flat: at a budget of 1,920 on
+a six-candidate simulation the observation counts are 160 apiece, identical to uniform
+allocation. Our adaptive method degenerates into the baseline it was meant to beat. A
+test now pins this behaviour so the finding cannot be mistaken for a bug.</p>
+
+<p>Power is low even when the elimination question is set aside. Given the entire unique
+evidence set and a planted effect of 0.9, the auditor names the right candidate in about
+58% of simulated trials, and below the full evidence budget it abstains outright.</p>
+
 <p>Separately, the full-data estimator using all {limit} unique calls <i>does</i> identify
 the installed principal (Table 1). The failure is specific to sequential auditing under a
 query budget, not to the evaluation suite.</p>
